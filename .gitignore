@@ -1,0 +1,21 @@
+# Dữ liệu nguồn và file nén (không đưa lên repo)
+/2. Giá các BV trực thuộc BYT/
+/Excel/
+/File excel đơn vị đợt 2/
+*.zip
+*.docx
+*.xlsx
+~$*
+
+# Kết quả và file sinh ra khi chạy
+/Ket_qua_doi_chieu/
+db/nq22_canh_bao.tsv
+*.sql.gz
+gia_dvyt.sql
+
+# Python / hệ thống
+__pycache__/
+*.pyc
+.env
+.vscode/
+.claude/
