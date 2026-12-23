@@ -7,7 +7,7 @@
 | Nội dung | Vị trí |
 |---|---|
 | Hướng dẫn vận hành, mô tả bảng dữ liệu | [db/README.md](db/README.md) |
-| Quy tắc rà soát | [QUY_TAC.md](QUY_TAC.md) |
+| Quy tắc rà soát (bản mới nhất) | [QUY_TAC.md](QUY_TAC.md) |
 | CSDL (Docker MySQL 8.4) | [db/docker-compose.yml](db/docker-compose.yml), [db/sql/](db/sql/) |
 | Nạp dữ liệu | `db/load_mau.py`, `db/load_nq22.py`, `db/load_don_vi.py` |
 | Kiểm tra | `db/verify_mau.py`, `db/verify_nq22.py`, `db/kiem_tra_cau_truc.py` |

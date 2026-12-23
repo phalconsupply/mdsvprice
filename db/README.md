@@ -23,7 +23,7 @@ docker compose down           # dừng (dữ liệu giữ trong volume gia-dvyt_
 
 Sao lưu: `docker exec gia-dvyt-mysql mysqldump -uroot -proot_giadvyt --default-character-set=utf8mb4 gia_dvyt > gia_dvyt.sql`
 
-## Quy tắc dữ liệu mẫu
+## Cách lưu dữ liệu mẫu
 
 - Mọi **chữ và ký hiệu** của mã, tên TT23, tên phê duyệt giá, mức giá, ghi chú được giữ **nguyên văn** như file mẫu. Không sửa, kể cả khi thấy lỗi chính tả (vd "Jonhson"), dấu ngoặc thiếu, hay giá `##########`.
 - **Xuống dòng do trích PDF** (chỉ file VD, 108, BM) được bỏ trong `mau_gia` và trong `mau_ghi_chu.noi_dung`:
@@ -46,7 +46,7 @@ Sao lưu: `docker exec gia-dvyt-mysql mysqldump -uroot -proot_giadvyt --default-
 | `mau_ghi_chu` | Các điểm "Cần đối chiếu" hoặc "lỗi" ghi trong file mẫu, có liên kết tới dòng `mau_gia` |
 | `don_vi`, `don_vi_gia`, `don_vi_muc` | Giá do đơn vị xây dựng (163 file), tiêu đề các mục của từng file |
 | `nq22_muc`, `nq22_gia` | Nghị quyết 22 |
-| `doi_chieu` | Kết quả đối chiếu theo quy tắc mới |
+| `doi_chieu` | Kết quả đối chiếu theo [QUY_TAC.md](../QUY_TAC.md) |
 | `v_mau_dich_vu` | View: các dòng dịch vụ của giá mẫu |
 | `v_mau_gia_theo_ma` | View: theo mục và mã, cho số nguồn, giá thấp nhất và giá cao nhất |
 
@@ -60,7 +60,7 @@ Sao lưu: `docker exec gia-dvyt-mysql mysqldump -uroot -proot_giadvyt --default-
 | NDTW | BVNDTW (bản in QĐ) | PL1→I, PL2→II, **PL3→III**, **PL4→IV**, Pl5→PL05 |
 | BM_PACS | 313 Bạch Mai – DVKT không in phim 2025 | sheet "PL kèm QĐ" → **V** (sheet "PL1. DVKT IN PHIM" chỉ lưu bản sao gốc) |
 
-Cột `ma_dvkt` (Mã DVKT dùng chung) tương ứng với cột "Mã tương đương" trong file đơn vị.
+Khi đối chiếu, cột "Mã tương đương" của đơn vị được so với cột `ma_qd7603` của BVNDTW PL3 (mục III), cột mã `_GT` của PL4 (mục IV) và cột Mã tương đương của QĐ 313 (mục V). Xem [QUY_TAC.md](../QUY_TAC.md).
 
 ## Nghị quyết 22 (nguồn tra tiếp)
 
@@ -78,7 +78,7 @@ python verify_nq22.py   # đọc lại Excel độc lập, so từng ô + số d
 - 2.070 ô mã lưu dạng số (vd `103030001`, chủ yếu PL XLII): giữ nguyên ở `ma_tuong_duong`, mã khôi phục `01.0303.0001` ở `ma_suy_ra` để đối chiếu.
 - Cảnh báo khi nạp được ghi ở `db/nq22_canh_bao.tsv`.
 
-## Đối chiếu giá đơn vị – quy tắc dò giá mới
+## Đối chiếu giá đơn vị
 
 ```bash
 python load_don_vi.py --dot 1   # đợt 1: "Excel/Giá các đơn vị xây dựng"
